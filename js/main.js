@@ -1,33 +1,29 @@
-const scheduleTabs = document.querySelectorAll("[data-schedule-tab]");
-const schedulePanels = document.querySelectorAll("[data-schedule-panel]");
+const filterButtons = document.querySelectorAll("[data-filter]");
+const days = document.querySelectorAll("[data-week] .day");
 
-function showScheduleDay(day) {
-  scheduleTabs.forEach((tab) => {
-    const isActive = tab.dataset.scheduleTab === day;
-    tab.setAttribute("aria-selected", String(isActive));
-    tab.tabIndex = isActive ? 0 : -1;
+function filterSchedule(type) {
+  filterButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === type));
   });
-  schedulePanels.forEach((panel) => {
-    panel.hidden = panel.dataset.schedulePanel !== day;
+  days.forEach((day) => {
+    const slots = day.querySelectorAll(".slot");
+    let visibleSlots = 0;
+    slots.forEach((slot) => {
+      slot.hidden = type !== "all" && slot.dataset.type !== type;
+      if (!slot.hidden) visibleSlots += 1;
+    });
+    day.querySelector(".day__empty").hidden = visibleSlots > 0;
   });
 }
 
-scheduleTabs.forEach((tab, index) => {
-  tab.addEventListener("click", () => showScheduleDay(tab.dataset.scheduleTab));
-  tab.addEventListener("keydown", (event) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (!step) return;
-    const nextIndex =
-      (index + step + scheduleTabs.length) % scheduleTabs.length;
-    const nextTab = scheduleTabs[nextIndex];
-    nextTab.focus();
-    showScheduleDay(nextTab.dataset.scheduleTab);
-  });
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => filterSchedule(button.dataset.filter));
 });
 
-const weekday = new Date().getDay();
-const todayTab = scheduleTabs[weekday - 1];
-if (todayTab) showScheduleDay(todayTab.dataset.scheduleTab);
+const today = String(new Date().getDay());
+days.forEach((day) => {
+  day.classList.toggle("is-today", day.dataset.day === today);
+});
 
 const gallerySection = document.querySelector("[data-gallery]");
 const galleryTrack = document.querySelector("[data-gallery-track]");

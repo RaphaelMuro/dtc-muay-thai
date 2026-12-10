@@ -264,241 +264,104 @@
 
       <section class="section section--surface" id="horarios">
         <div class="container">
-          <h2 class="section-title metal-text">Grade de horários</h2>
-          <div class="tabs" role="tablist" aria-label="Dia da semana">
-            <button
-              type="button"
-              role="tab"
-              id="tab-segunda"
-              aria-controls="painel-segunda"
-              aria-selected="true"
-              tabindex="0"
-              data-schedule-tab="segunda"
-            >
-              Segunda
+          <div class="schedule-head">
+            <h2 class="section-title metal-text">Horários de treino</h2>
+            <p class="text">
+              Filtre pela turma que te interessa. O dia de hoje aparece
+              destacado.
+            </p>
+          </div>
+          <div class="filters" role="group" aria-label="Filtrar turmas">
+            <button type="button" aria-pressed="true" data-filter="all">
+              Todas
             </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-terca"
-              aria-controls="painel-terca"
-              aria-selected="false"
-              tabindex="-1"
-              data-schedule-tab="terca"
-            >
-              Terça
+            <button type="button" aria-pressed="false" data-filter="mixed">
+              Mista
             </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-quarta"
-              aria-controls="painel-quarta"
-              aria-selected="false"
-              tabindex="-1"
-              data-schedule-tab="quarta"
-            >
-              Quarta
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-quinta"
-              aria-controls="painel-quinta"
-              aria-selected="false"
-              tabindex="-1"
-              data-schedule-tab="quinta"
-            >
-              Quinta
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-todos"
-              aria-controls="painel-todos"
-              aria-selected="false"
-              tabindex="-1"
-              data-schedule-tab="todos"
-            >
-              Todos
+            <button type="button" aria-pressed="false" data-filter="female">
+              Feminina
             </button>
           </div>
-          <div
-            role="tabpanel"
-            id="painel-segunda"
-            aria-labelledby="tab-segunda"
-            data-schedule-panel="segunda"
-          >
-            <ul class="schedule">
-              <li>
-                <time>17h–18h</time>
-                <span class="schedule__class">Turma coletiva feminina</span>
-                <span class="tag tag--female">Feminina</span>
-              </li>
-              <li>
-                <time>18h–19h</time>
-                <span class="schedule__class">Turma coletiva mista</span>
-                <span class="tag tag--mixed">Mista</span>
-              </li>
-              <li>
-                <time>19h–20h</time>
-                <span class="schedule__class">Turma coletiva mista</span>
-                <span class="tag tag--mixed">Mista</span>
-              </li>
-            </ul>
-          </div>
-          <div
-            role="tabpanel"
-            id="painel-terca"
-            aria-labelledby="tab-terca"
-            data-schedule-panel="terca"
-            hidden
-          >
-            <ul class="schedule">
-              <li>
-                <time>07h–08h</time>
-                <span class="schedule__class">Turma coletiva mista</span>
-                <span class="tag tag--mixed">Mista</span>
-              </li>
-              <li>
-                <time>08h–09h</time>
-                <span class="schedule__class">Turma coletiva mista</span>
-                <span class="tag tag--mixed">Mista</span>
-              </li>
-              <li>
-                <time>18h–19h</time>
-                <span class="schedule__class">Turma coletiva mista</span>
-                <span class="tag tag--mixed">Mista</span>
-              </li>
-              <li>
-                <time>19h–20h</time>
-                <span class="schedule__class">Turma coletiva mista</span>
-                <span class="tag tag--mixed">Mista</span>
-              </li>
-            </ul>
-          </div>
-          <div
-            role="tabpanel"
-            id="painel-quarta"
-            aria-labelledby="tab-quarta"
-            data-schedule-panel="quarta"
-            hidden
-          >
-            <ul class="schedule">
-              <li>
-                <time>17h–18h</time>
-                <span class="schedule__class">Turma coletiva feminina</span>
-                <span class="tag tag--female">Feminina</span>
-              </li>
-              <li>
-                <time>18h–19h</time>
-                <span class="schedule__class">Turma coletiva mista</span>
-                <span class="tag tag--mixed">Mista</span>
-              </li>
-              <li>
-                <time>19h–20h</time>
-                <span class="schedule__class">Turma coletiva mista</span>
-                <span class="tag tag--mixed">Mista</span>
-              </li>
-            </ul>
-          </div>
-          <div
-            role="tabpanel"
-            id="painel-quinta"
-            aria-labelledby="tab-quinta"
-            data-schedule-panel="quinta"
-            hidden
-          >
-            <ul class="schedule">
-              <li>
-                <time>07h–08h</time>
-                <span class="schedule__class">Turma coletiva mista</span>
-                <span class="tag tag--mixed">Mista</span>
-              </li>
-              <li>
-                <time>08h–09h</time>
-                <span class="schedule__class">Turma coletiva mista</span>
-                <span class="tag tag--mixed">Mista</span>
-              </li>
-              <li>
-                <time>18h–19h</time>
-                <span class="schedule__class">Turma coletiva mista</span>
-                <span class="tag tag--mixed">Mista</span>
-              </li>
-              <li>
-                <time>19h–20h</time>
-                <span class="schedule__class">Turma coletiva mista</span>
-                <span class="tag tag--mixed">Mista</span>
-              </li>
-            </ul>
-          </div>
-          <div
-            role="tabpanel"
-            id="painel-todos"
-            aria-labelledby="tab-todos"
-            data-schedule-panel="todos"
-            hidden
-          >
-            <div class="week">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Horário</th>
-                    <th scope="col">Seg</th>
-                    <th scope="col">Ter</th>
-                    <th scope="col">Qua</th>
-                    <th scope="col">Qui</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">07h–08h</th>
-                    <td>
-                      <span class="week__empty" aria-label="Sem aula">–</span>
-                    </td>
-                    <td><span class="tag tag--mixed">Mista</span></td>
-                    <td>
-                      <span class="week__empty" aria-label="Sem aula">–</span>
-                    </td>
-                    <td><span class="tag tag--mixed">Mista</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">08h–09h</th>
-                    <td>
-                      <span class="week__empty" aria-label="Sem aula">–</span>
-                    </td>
-                    <td><span class="tag tag--mixed">Mista</span></td>
-                    <td>
-                      <span class="week__empty" aria-label="Sem aula">–</span>
-                    </td>
-                    <td><span class="tag tag--mixed">Mista</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">17h–18h</th>
-                    <td><span class="tag tag--female">Feminina</span></td>
-                    <td>
-                      <span class="week__empty" aria-label="Sem aula">–</span>
-                    </td>
-                    <td><span class="tag tag--female">Feminina</span></td>
-                    <td>
-                      <span class="week__empty" aria-label="Sem aula">–</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">18h–19h</th>
-                    <td><span class="tag tag--mixed">Mista</span></td>
-                    <td><span class="tag tag--mixed">Mista</span></td>
-                    <td><span class="tag tag--mixed">Mista</span></td>
-                    <td><span class="tag tag--mixed">Mista</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">19h–20h</th>
-                    <td><span class="tag tag--mixed">Mista</span></td>
-                    <td><span class="tag tag--mixed">Mista</span></td>
-                    <td><span class="tag tag--mixed">Mista</span></td>
-                    <td><span class="tag tag--mixed">Mista</span></td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="week" data-week>
+            <div class="day" data-day="1">
+              <h3 class="day__name">Seg<span class="day__today">hoje</span></h3>
+              <ul class="day__slots">
+                <li class="slot slot--female" data-type="female">
+                  <time>17h–18h</time><strong>Feminina</strong
+                  ><span>Turma coletiva</span>
+                </li>
+                <li class="slot slot--mixed" data-type="mixed">
+                  <time>18h–19h</time><strong>Mista</strong
+                  ><span>Turma coletiva</span>
+                </li>
+                <li class="slot slot--mixed" data-type="mixed">
+                  <time>19h–20h</time><strong>Mista</strong
+                  ><span>Turma coletiva</span>
+                </li>
+              </ul>
+              <p class="day__empty" hidden>Sem aula</p>
+            </div>
+            <div class="day" data-day="2">
+              <h3 class="day__name">Ter<span class="day__today">hoje</span></h3>
+              <ul class="day__slots">
+                <li class="slot slot--mixed" data-type="mixed">
+                  <time>07h–08h</time><strong>Mista</strong
+                  ><span>Turma coletiva</span>
+                </li>
+                <li class="slot slot--mixed" data-type="mixed">
+                  <time>08h–09h</time><strong>Mista</strong
+                  ><span>Turma coletiva</span>
+                </li>
+                <li class="slot slot--mixed" data-type="mixed">
+                  <time>18h–19h</time><strong>Mista</strong
+                  ><span>Turma coletiva</span>
+                </li>
+                <li class="slot slot--mixed" data-type="mixed">
+                  <time>19h–20h</time><strong>Mista</strong
+                  ><span>Turma coletiva</span>
+                </li>
+              </ul>
+              <p class="day__empty" hidden>Sem aula</p>
+            </div>
+            <div class="day" data-day="3">
+              <h3 class="day__name">Qua<span class="day__today">hoje</span></h3>
+              <ul class="day__slots">
+                <li class="slot slot--female" data-type="female">
+                  <time>17h–18h</time><strong>Feminina</strong
+                  ><span>Turma coletiva</span>
+                </li>
+                <li class="slot slot--mixed" data-type="mixed">
+                  <time>18h–19h</time><strong>Mista</strong
+                  ><span>Turma coletiva</span>
+                </li>
+                <li class="slot slot--mixed" data-type="mixed">
+                  <time>19h–20h</time><strong>Mista</strong
+                  ><span>Turma coletiva</span>
+                </li>
+              </ul>
+              <p class="day__empty" hidden>Sem aula</p>
+            </div>
+            <div class="day" data-day="4">
+              <h3 class="day__name">Qui<span class="day__today">hoje</span></h3>
+              <ul class="day__slots">
+                <li class="slot slot--mixed" data-type="mixed">
+                  <time>07h–08h</time><strong>Mista</strong
+                  ><span>Turma coletiva</span>
+                </li>
+                <li class="slot slot--mixed" data-type="mixed">
+                  <time>08h–09h</time><strong>Mista</strong
+                  ><span>Turma coletiva</span>
+                </li>
+                <li class="slot slot--mixed" data-type="mixed">
+                  <time>18h–19h</time><strong>Mista</strong
+                  ><span>Turma coletiva</span>
+                </li>
+                <li class="slot slot--mixed" data-type="mixed">
+                  <time>19h–20h</time><strong>Mista</strong
+                  ><span>Turma coletiva</span>
+                </li>
+              </ul>
+              <p class="day__empty" hidden>Sem aula</p>
             </div>
           </div>
           <p class="note">
