@@ -1180,15 +1180,49 @@ h3 {
 }
 
 @media (max-width: 520px) {
-  .slot {
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 0 16px;
+  .day {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .day__name {
+    flex-direction: column;
+    gap: 0;
     align-items: center;
+    justify-content: center;
+    padding: 8px 4px;
+    border-right: 1px solid var(--color-line);
+    border-bottom: 0;
+    font-size: 22px;
+  }
+
+  .day.is-today .day__today::before {
+    content: "";
+  }
+
+  .day__slots {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .slot {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 0 12px;
+    align-items: center;
+    padding: 8px 12px;
   }
 
   .slot time {
-    grid-row: span 2;
-    font-size: 24px;
+    font-size: 21px;
+  }
+
+  .slot span {
+    display: none;
+  }
+
+  .day__empty {
+    align-self: center;
+    padding: 8px 16px;
   }
 }
 
