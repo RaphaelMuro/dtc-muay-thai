@@ -33,7 +33,10 @@
       property="og:description"
       content="Turmas mistas, turma feminina e aula particular com o Mestre Mateus Oliveira."
     />
-    <meta property="og:url" content="https://raphaelmuro.github.io/dtc-muay-thai/" />
+    <meta
+      property="og:url"
+      content="https://raphaelmuro.github.io/dtc-muay-thai/"
+    />
     <meta
       property="og:image"
       content="https://raphaelmuro.github.io/dtc-muay-thai/og-image.jpg"
@@ -307,6 +310,17 @@
             >
               Quinta
             </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-todos"
+              aria-controls="painel-todos"
+              aria-selected="false"
+              tabindex="-1"
+              data-schedule-tab="todos"
+            >
+              Todos
+            </button>
           </div>
           <div
             role="tabpanel"
@@ -416,6 +430,76 @@
                 <span class="tag tag--mixed">Mista</span>
               </li>
             </ul>
+          </div>
+          <div
+            role="tabpanel"
+            id="painel-todos"
+            aria-labelledby="tab-todos"
+            data-schedule-panel="todos"
+            hidden
+          >
+            <div class="week">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Horário</th>
+                    <th scope="col">Seg</th>
+                    <th scope="col">Ter</th>
+                    <th scope="col">Qua</th>
+                    <th scope="col">Qui</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">07h–08h</th>
+                    <td>
+                      <span class="week__empty" aria-label="Sem aula">–</span>
+                    </td>
+                    <td><span class="tag tag--mixed">Mista</span></td>
+                    <td>
+                      <span class="week__empty" aria-label="Sem aula">–</span>
+                    </td>
+                    <td><span class="tag tag--mixed">Mista</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">08h–09h</th>
+                    <td>
+                      <span class="week__empty" aria-label="Sem aula">–</span>
+                    </td>
+                    <td><span class="tag tag--mixed">Mista</span></td>
+                    <td>
+                      <span class="week__empty" aria-label="Sem aula">–</span>
+                    </td>
+                    <td><span class="tag tag--mixed">Mista</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">17h–18h</th>
+                    <td><span class="tag tag--female">Feminina</span></td>
+                    <td>
+                      <span class="week__empty" aria-label="Sem aula">–</span>
+                    </td>
+                    <td><span class="tag tag--female">Feminina</span></td>
+                    <td>
+                      <span class="week__empty" aria-label="Sem aula">–</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">18h–19h</th>
+                    <td><span class="tag tag--mixed">Mista</span></td>
+                    <td><span class="tag tag--mixed">Mista</span></td>
+                    <td><span class="tag tag--mixed">Mista</span></td>
+                    <td><span class="tag tag--mixed">Mista</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">19h–20h</th>
+                    <td><span class="tag tag--mixed">Mista</span></td>
+                    <td><span class="tag tag--mixed">Mista</span></td>
+                    <td><span class="tag tag--mixed">Mista</span></td>
+                    <td><span class="tag tag--mixed">Mista</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
           <p class="note">
             Aula particular com horário a combinar. Sexta-feira e outros
